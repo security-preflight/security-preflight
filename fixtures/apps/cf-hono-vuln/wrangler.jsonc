@@ -1,0 +1,17 @@
+{
+  // Sample app with known problems. Synthetic: used by the test suite.
+  "name": "harbor-hotel",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-05-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "routes": [{ "pattern": "hotel.example.com", "custom_domain": true }],
+  "workers_dev": true,
+  "vars": {
+    "APP_ENV": "production",
+    "STRIPE_SECRET_KEY": "{{FAKE:stripe_live}}"
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "harbor", "database_id": "11111111-2222-3333-4444-555555555555" }],
+  "kv_namespaces": [{ "binding": "SESSIONS", "id": "a1b2c3d4" }],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "harbor-photos" }],
+  "ai": { "binding": "AI" }
+}

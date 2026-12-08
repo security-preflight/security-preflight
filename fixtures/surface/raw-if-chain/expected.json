@@ -1,0 +1,19 @@
+{
+  "routes": [
+    {
+      "method": "ANY",
+      "path": "/api/ping",
+      "guard": "none_found"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/files/*",
+      "guard": "none_found"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/notes/:p1",
+      "guard": "none_found"
+    }
+  ]
+}

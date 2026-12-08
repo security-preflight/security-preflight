@@ -1,0 +1,52 @@
+{
+  "name": "security-preflight",
+  "version": "0.1.1",
+  "description": "Security guardrails for AI coding agents: blocks hallucinated and malicious packages, hardcoded secrets and insecure deploys before the agent runs them. Local, free, no account.",
+  "keywords": [
+    "security",
+    "ai-coding-agents",
+    "ai-agents",
+    "guardrails",
+    "claude-code",
+    "cursor",
+    "hooks",
+    "supply-chain",
+    "slopsquatting",
+    "package-hallucination",
+    "typosquatting",
+    "malware",
+    "secrets",
+    "secret-detection",
+    "npm",
+    "pypi",
+    "cloudflare-workers",
+    "static-analysis",
+    "devsecops",
+    "cli"
+  ],
+  "homepage": "https://securitypreflight.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/security-preflight/security-preflight.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/security-preflight/security-preflight/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "security-preflight": "dist/security-preflight.mjs",
+    "preflight": "dist/security-preflight.mjs"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

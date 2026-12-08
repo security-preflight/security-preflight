@@ -1,0 +1,14 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/menu",
+      "guard": "none_found"
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders",
+      "guard": "found"
+    }
+  ]
+}

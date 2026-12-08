@@ -1,0 +1,11 @@
+{
+  "name": "f",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": [
+      "/admin*"
+    ]
+  }
+}

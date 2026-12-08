@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securitypreflight.dev/schemas/gate.v1.json",
+  "title": "Security Preflight gate decision",
+  "description": "One harness-neutral decision of the gate (docs/hook-contract.md). pass means: say nothing. The gate never grants permission: there is no allow value.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "gate",
+    "decision",
+    "ran",
+    "incomplete",
+    "ms",
+    "agent_message",
+    "user_message",
+    "findings",
+    "packages"
+  ],
+  "properties": {
+    "schema": { "const": "security-preflight.gate/v1" },
+    "gate": { "enum": ["install", "write", "commit", "push", "ship", "session", "weaken", "none"] },
+    "decision": { "enum": ["pass", "note", "ask", "deny"] },
+    "ran": { "type": "boolean", "description": "False when the gate did not run to the end and failed open." },
+    "incomplete": { "enum": [null, "timeout", "offline", "error"] },
+    "ms": { "type": "integer", "minimum": 0 },
+    "agent_message": {
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "^[^\\n]*(\\n[^\\n]*){0,24}$",
+      "description": "What the model reads: at most 25 lines and 2,000 characters."
+    },
+    "user_message": {
+      "type": "string",
+      "maxLength": 400,
+      "pattern": "^[^\\n]*(\\n[^\\n]*){0,2}$",
+      "description": "What the person sees where the harness can show it: at most 3 lines."
+    },
+    "findings": { "type": "array", "items": { "type": "string", "pattern": "^f_[a-z0-9]{6}$" } },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ecosystem", "name", "version", "verdict", "rules"],
+        "properties": {
+          "ecosystem": { "enum": ["npm", "pypi"] },
+          "name": { "type": "string" },
+          "version": { "type": ["string", "null"] },
+          "verdict": { "enum": ["block", "caution", "ok", "unknown"] },
+          "rules": { "type": "array", "items": { "type": "string", "pattern": "^DEP[0-9]{3}$" } }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "decision": { "const": "pass" } } },
+      "then": { "properties": { "agent_message": { "const": "" }, "user_message": { "const": "" } } }
+    }
+  ]
+}

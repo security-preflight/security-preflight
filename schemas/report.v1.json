@@ -1,0 +1,505 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securitypreflight.dev/schemas/report.v1.json",
+  "title": "Security Preflight report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "tool", "verdict", "summary", "projects", "surface", "findings", "next_steps"],
+  "properties": {
+    "schema": {
+      "const": "security-preflight.report/v1"
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "verdict": {
+      "enum": ["GO", "REVIEW", "NO-GO"]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["critical", "high", "medium", "low", "info", "needs_review", "blocking_review", "suppressed"],
+      "properties": {
+        "critical": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "high": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "low": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "info": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "needs_review": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocking_review": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "suppressed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["root", "name", "packs", "config"],
+        "properties": {
+          "root": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "packs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "config": {
+            "type": ["string", "null"]
+          },
+          "deployed_config": {
+            "type": ["string", "null"]
+          },
+          "verdict": {
+            "enum": ["GO", "REVIEW", "NO-GO"],
+            "description": "Verdict of this project: its own findings plus repo-scope findings."
+          },
+          "summary": {
+            "$ref": "#/properties/summary"
+          }
+        }
+      }
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entries", "public", "unknown", "public_with_writes"],
+      "properties": {
+        "entries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "public": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "public_with_writes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/surfaceEntry"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "manifests", "packages", "direct", "block", "caution"],
+      "properties": {
+        "status": {
+          "enum": ["complete", "incomplete", "skipped"]
+        },
+        "note": {
+          "type": "string"
+        },
+        "manifests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "packages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "direct": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "block": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "caution": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "message"],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files", "parsed", "ms"],
+      "properties": {
+        "files": {
+          "type": "integer"
+        },
+        "parsed": {
+          "type": "integer"
+        },
+        "ms": {
+          "type": "integer"
+        },
+        "cache": {
+          "enum": ["off", "cold", "partial", "warm"]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "severity": {
+      "enum": ["critical", "high", "medium", "low", "info"]
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rule",
+        "title",
+        "severity",
+        "status",
+        "project",
+        "location",
+        "occurrences",
+        "evidence",
+        "why",
+        "fix",
+        "verify",
+        "docs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^f_[a-z0-9]{6}$"
+        },
+        "rule": {
+          "type": "string",
+          "pattern": "^[A-Z]+[0-9]{3}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/severity"
+        },
+        "status": {
+          "enum": ["confirmed", "needs_review"]
+        },
+        "project": {
+          "type": "string"
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file", "startLine", "endLine"],
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^[^\\\\]*$"
+            },
+            "startLine": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "endLine": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "occurrences": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lines": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "evidence": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "why": {
+          "type": "string"
+        },
+        "fix": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["summary", "steps"],
+          "properties": {
+            "summary": {
+              "type": "string"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "verify": {
+          "type": "string"
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["question", "confirm_if", "dismiss_if"],
+          "properties": {
+            "question": {
+              "type": "string"
+            },
+            "confirm_if": {
+              "type": "string"
+            },
+            "dismiss_if": {
+              "type": "string"
+            }
+          }
+        },
+        "docs": {
+          "type": "string"
+        },
+        "surface": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "code_hash": {
+          "type": "string"
+        },
+        "dismissal_outdated": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reason"],
+          "properties": {
+            "reason": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            }
+          }
+        },
+        "suppressed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reason", "source"],
+          "properties": {
+            "reason": {
+              "type": "string"
+            },
+            "source": {
+              "enum": ["config", "inline", "baseline"]
+            },
+            "by": {
+              "enum": ["agent", "user"],
+              "description": "Who recorded the dismissal: agent when the gate saw the command, user otherwise."
+            },
+            "at": {
+              "type": "string",
+              "description": "When the dismissal was recorded (ISO date)."
+            }
+          }
+        },
+        "scope": {
+          "enum": ["project", "repo"],
+          "description": "project: judged with the project it belongs to (default). repo: a problem whatever is deployed (secrets in files, tracked key and env files); counted in every project verdict."
+        }
+      }
+    },
+    "surfaceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "project", "method", "path", "location", "guard", "effects", "inputs", "exposure"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "http_route",
+            "server_action",
+            "rpc",
+            "db_table",
+            "storage_bucket",
+            "realtime_channel",
+            "webhook",
+            "cron_http",
+            "static_dir",
+            "mcp_tool"
+          ]
+        },
+        "project": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "location": {
+          "type": "object",
+          "required": ["file", "line"],
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            }
+          }
+        },
+        "guard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "kinds", "identity_source", "evidence"],
+          "properties": {
+            "status": {
+              "enum": ["found", "none_found", "unknown"]
+            },
+            "kinds": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "session",
+                  "bearer",
+                  "jwt",
+                  "api_key",
+                  "basic",
+                  "access_jwt",
+                  "signature",
+                  "rls",
+                  "rate_limit",
+                  "challenge"
+                ]
+              }
+            },
+            "identity_source": {
+              "enum": ["verified_token", "client_header", "client_param", "unknown"]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["file", "line", "note"],
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exposure": {
+          "enum": ["public", "authenticated", "admin", "unknown"]
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "scopes": {
+    "@semgrep": [
+      "@semgrep/engine",
+      "@semgrep/lang-python"
+    ]
+  }
+}

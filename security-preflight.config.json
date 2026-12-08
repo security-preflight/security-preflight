@@ -1,0 +1,9 @@
+{
+  "ignore": [
+    {
+      "rule": "*",
+      "paths": ["fixtures/**"],
+      "reason": "Deliberately vulnerable synthetic fixtures used by the test suite"
+    }
+  ]
+}

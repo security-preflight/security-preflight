@@ -1,0 +1,7 @@
+// The user's config, as a framework starter writes it: the whole build folder is the assets directory.
+{
+  "name": "astro-site",
+  "main": "./dist/_worker.js/index.js",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS" }
+}

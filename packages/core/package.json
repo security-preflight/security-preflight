@@ -1,0 +1,12 @@
+{
+  "name": "@security-preflight/core",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@babel/parser": "7.29.17",
+    "ignore": "7.0.17",
+    "smol-toml": "1.9.1"
+  }
+}

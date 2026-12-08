@@ -1,0 +1,14 @@
+{
+  "name": "security-preflight-test-missing",
+  "version": "0.0.1",
+  "description": "Reserved test name of Security Preflight. Empty on purpose: it contains no code.",
+  "keywords": [
+    "security-preflight",
+    "test-target"
+  ],
+  "homepage": "https://securitypreflight.dev",
+  "license": "MIT",
+  "files": [
+    "README.md"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "about": "Official install scripts. A script piped from one of these exact HTTPS URLs into a shell gets a note instead of an ask. Each entry was read on the vendor's documentation page named in `doc` on the date in `verified`. `path` must match exactly (an empty path and \"/\" are the same); `pathPattern` is a regular expression for the whole path. No query string, no fragment, no user name, no port other than 443, never plain HTTP. Left out: Volta (its repository says it is unmaintained); rustup, nvm, fnm, Homebrew and Tailscale publish no PowerShell script; Bun's PowerShell command on its page has no scheme (`irm bun.sh/install.ps1`), so only the HTTPS form shown in its versioned example is listed.",
+  "installers": [
+    { "tool": "rustup", "host": "sh.rustup.rs", "path": "/", "doc": "https://rustup.rs/", "verified": "2026-12-08" },
+    { "tool": "Bun", "host": "bun.com", "path": "/install", "doc": "https://bun.sh/docs/installation", "verified": "2026-12-08" },
+    { "tool": "Bun", "host": "bun.com", "path": "/install.ps1", "doc": "https://bun.sh/docs/installation", "verified": "2026-12-08" },
+    { "tool": "Deno", "host": "deno.land", "path": "/install.sh", "doc": "https://docs.deno.com/runtime/getting_started/installation/", "verified": "2026-12-08" },
+    { "tool": "Deno", "host": "deno.land", "path": "/install.ps1", "doc": "https://docs.deno.com/runtime/getting_started/installation/", "verified": "2026-12-08" },
+    { "tool": "uv", "host": "astral.sh", "path": "/uv/install.sh", "doc": "https://docs.astral.sh/uv/getting-started/installation/", "verified": "2026-12-08" },
+    { "tool": "uv", "host": "astral.sh", "path": "/uv/install.ps1", "doc": "https://docs.astral.sh/uv/getting-started/installation/", "verified": "2026-12-08" },
+    { "tool": "nvm", "host": "raw.githubusercontent.com", "pathPattern": "^/nvm-sh/nvm/v\\d+\\.\\d+\\.\\d+/install\\.sh$", "doc": "https://github.com/nvm-sh/nvm#install--update-script", "verified": "2026-12-08" },
+    { "tool": "pnpm", "host": "get.pnpm.io", "path": "/install.sh", "doc": "https://pnpm.io/installation", "verified": "2026-12-08" },
+    { "tool": "pnpm", "host": "get.pnpm.io", "path": "/install.ps1", "doc": "https://pnpm.io/installation", "verified": "2026-12-08" },
+    { "tool": "Homebrew", "host": "raw.githubusercontent.com", "path": "/Homebrew/install/HEAD/install.sh", "doc": "https://brew.sh/", "verified": "2026-12-08" },
+    { "tool": "fnm", "host": "fnm.vercel.app", "path": "/install", "doc": "https://github.com/Schniz/fnm#installation", "verified": "2026-12-08" },
+    { "tool": "Docker (convenience script)", "host": "get.docker.com", "path": "/", "doc": "https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script", "verified": "2026-12-08" },
+    { "tool": "Ollama", "host": "ollama.com", "path": "/install.sh", "doc": "https://docs.ollama.com/linux", "verified": "2026-12-08" },
+    { "tool": "Ollama", "host": "ollama.com", "path": "/install.ps1", "doc": "https://ollama.com/download/windows", "verified": "2026-12-08" },
+    { "tool": "Tailscale", "host": "tailscale.com", "path": "/install.sh", "doc": "https://tailscale.com/kb/1031/install-linux", "verified": "2026-12-08" },
+    { "tool": "Claude Code", "host": "claude.ai", "path": "/install.sh", "doc": "https://code.claude.com/docs/en/setup", "verified": "2026-12-08" },
+    { "tool": "Claude Code", "host": "claude.ai", "path": "/install.ps1", "doc": "https://code.claude.com/docs/en/setup", "verified": "2026-12-08" },
+    { "tool": "Claude Code", "host": "claude.ai", "path": "/install.cmd", "doc": "https://code.claude.com/docs/en/setup", "verified": "2026-12-08" }
+  ]
+}

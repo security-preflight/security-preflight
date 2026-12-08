@@ -1,0 +1,9 @@
+{
+  "name": "fixture-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@semgrep/mcp": "^1.0.0",
+    "@zqx-tools-none/scanner": "^1.0.0"
+  }
+}

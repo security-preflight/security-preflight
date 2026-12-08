@@ -1,0 +1,16 @@
+node_modules/
+package-lock.json
+packages/cli/dist/
+packages/cli/schemas/
+site/
+
+# Read byte for byte by the tests: line numbers and exact text are part of the expected results.
+fixtures/
+
+# Generated: docs/rules/ by scripts/gen-docs.mjs, the dependency data by scripts/refresh-dep-data.mjs.
+docs/rules/
+packages/core/src/deps/data/
+
+# Prose and hand-aligned data are kept as written.
+*.md
+packages/core/src/gate/data/

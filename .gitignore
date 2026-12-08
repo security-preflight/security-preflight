@@ -1,0 +1,7 @@
+node_modules/
+packages/cli/dist/
+packages/cli/schemas/
+.security-preflight/
+*.log
+*.tgz
+scripts/local/

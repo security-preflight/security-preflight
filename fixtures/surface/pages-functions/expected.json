@@ -1,0 +1,14 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/hello",
+      "guard": "none_found"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/staff/shifts/:id",
+      "guard": "found"
+    }
+  ]
+}

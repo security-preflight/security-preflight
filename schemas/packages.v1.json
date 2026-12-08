@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://securitypreflight.dev/schemas/packages.v1.json",
+  "title": "Security Preflight packages result",
+  "description": "The result of `security-preflight packages … --json`: one verdict per package named on the command line or in a manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "status", "ms", "packages"],
+  "properties": {
+    "schema": { "const": "security-preflight.packages/v1" },
+    "status": {
+      "enum": ["complete", "incomplete", "skipped"],
+      "description": "incomplete: some lookups did not finish within the time budget; their packages are unknown, never ok."
+    },
+    "note": { "type": "string", "description": "Why the check is incomplete or skipped." },
+    "ms": { "type": "integer", "minimum": 0 },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ecosystem", "name", "version", "verdict", "reasons"],
+        "properties": {
+          "ecosystem": { "enum": ["npm", "pypi"] },
+          "name": { "type": "string" },
+          "version": { "type": ["string", "null"] },
+          "verdict": {
+            "enum": ["block", "caution", "ok", "unknown"],
+            "description": "block: does not exist (likely a hallucinated package) or known malware. caution: any other finding. unknown: the lookups failed."
+          },
+          "private": {
+            "type": "string",
+            "description": "Served by a configured private registry: not looked up publicly."
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rule", "severity", "status", "title", "reason"],
+              "properties": {
+                "rule": { "type": "string", "pattern": "^DEP[0-9]{3}$" },
+                "severity": { "enum": ["info", "low", "medium", "high", "critical"] },
+                "status": { "enum": ["confirmed", "needs_review"] },
+                "title": { "type": "string" },
+                "reason": { "type": "string" },
+                "closest": {
+                  "type": ["string", "null"],
+                  "description": "For a missing name or a possible typosquat: the real package it is probably meant to be."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

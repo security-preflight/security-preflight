@@ -1,0 +1,11 @@
+{
+  "name": "f",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "send_email": [
+    {
+      "name": "MAIL",
+      "destination_address": "owner@example.com"
+    }
+  ]
+}

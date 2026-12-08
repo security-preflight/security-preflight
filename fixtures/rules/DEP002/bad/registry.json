@@ -1,0 +1,23 @@
+{
+  "npm": {
+    "crossenv": {
+      "versions": {
+        "0.0.1-security": {
+          "published": "2017-08-02T00:00:00Z"
+        }
+      },
+      "created": "2019-03-01T00:00:00Z",
+      "downloads": 30,
+      "latest": "0.0.1-security",
+      "description": "security holding package"
+    }
+  },
+  "osv": {
+    "npm:crossenv@1.0.1": [
+      "GHSA-c2m4-w5hm-vqjw"
+    ],
+    "npm:crossenv@": [
+      "GHSA-c2m4-w5hm-vqjw"
+    ]
+  }
+}

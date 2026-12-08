@@ -1,0 +1,24 @@
+# Sample app with known problems. Synthetic: used by the test suite.
+name = "harbor-hotel-raw"
+main = "src/worker.js"
+compatibility_date = "2026-05-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+APP_ENV = "production"
+ADMIN_API_TOKEN = "{{FAKE:generic}}"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "harbor"
+database_id = "11111111-2222-3333-4444-555555555555"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "harbor-photos"
+
+[[send_email]]
+name = "MAIL"

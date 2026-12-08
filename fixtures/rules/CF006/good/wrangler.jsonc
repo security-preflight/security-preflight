@@ -1,0 +1,28 @@
+{
+  "name": "f",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "vars": {
+    "API_BASE": "https://api.example.com"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "kv1"
+    }
+  ],
+  "env": {
+    "staging": {
+      "name": "f-staging",
+      "vars": {
+        "API_BASE": "https://staging.example.com"
+      },
+      "kv_namespaces": [
+        {
+          "binding": "KV",
+          "id": "kv2"
+        }
+      ]
+    }
+  }
+}

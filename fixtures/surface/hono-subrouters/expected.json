@@ -1,0 +1,19 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "guard": "none_found"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/users/:id",
+      "guard": "found"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts/:id/plan",
+      "guard": "none_found"
+    }
+  ]
+}

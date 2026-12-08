@@ -1,0 +1,25 @@
+{
+  "about": "What counts as switching the gate off unseen. Read by core/gate/classify.ts (shell commands) and core/gate/weaken.ts (file writes). Names are matched case-insensitively.",
+  "envVar": "SECURITY_PREFLIGHT_(?:GATE(?:_[A-Z]+)?|DEADLINE_MS(?:_[A-Z]+)?|DEP_BUDGET_MS|OFFLINE|HOME|DATA_DIR|CONFIG_DIR)\\b",
+  "persist": {
+    "programs": ["setx"],
+    "launchctl": "setenv",
+    "dotnetMethod": "SetEnvironmentVariable",
+    "dotnetPersistentTargets": ["User", "Machine"],
+    "doc": {
+      "setx": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setx (values are available in future command windows)",
+      "SetEnvironmentVariable": "https://learn.microsoft.com/en-us/dotnet/api/system.environment.setenvironmentvariable (the two-argument form is the current process only; User and Machine persist)"
+    }
+  },
+  "profiles": [".bashrc", ".bash_profile", ".bash_login", ".profile", ".zshrc", ".zshenv", ".zprofile", ".zlogin", "config.fish", "microsoft.powershell_profile.ps1", "microsoft.vscode_profile.ps1", "profile.ps1"],
+  "profileVariables": ["$profile"],
+  "writers": ["tee", "truncate", "set-content", "sc", "out-file", "add-content", "ac", "clear-content", "clc", "new-item", "ni"],
+  "inPlaceEditors": { "sed": ["-i", "--in-place"], "perl": ["-i", "-pi", "-pie"] },
+  "removers": ["rm", "del", "erase", "rd", "rmdir", "remove-item", "ri", "unlink", "shred"],
+  "movers": ["mv", "move", "move-item", "mi", "ren", "rename", "rename-item", "rni"],
+  "copiers": ["cp", "copy", "copy-item", "cpi", "xcopy"],
+  "settingsFiles": [".claude/settings.json", ".claude/settings.local.json", ".cursor/hooks.json"],
+  "settingsDirs": [".claude", ".cursor"],
+  "gitHookFiles": [".git/hooks/pre-commit", ".git/hooks/pre-push"],
+  "gitHookDirs": [".git/hooks", ".git"]
+}

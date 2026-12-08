@@ -1,0 +1,249 @@
+{
+ "about": "Well-known tools whose names agents reach for, where the real tool lives, and the registry names that do NOT belong to that project (DEP011). Each flagged name was checked on its registry with scripts/check-known-tools.mjs (existence and publisher usernames). Licence: same as this repository.",
+ "tools": [
+  {
+   "name": "semgrep",
+   "project": "Semgrep (semgrep/semgrep)",
+   "home": "PyPI package semgrep and Docker image",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "trivy",
+   "project": "Aqua Security Trivy",
+   "home": "Go binary (aquasecurity/trivy)",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "gitleaks",
+   "project": "Gitleaks",
+   "home": "Go binary (gitleaks/gitleaks)",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "trufflehog",
+   "project": "Truffle Security TruffleHog",
+   "home": "Go binary (trufflesecurity/trufflehog)",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "osv-scanner",
+   "project": "Google OSV-Scanner",
+   "home": "Go binary (google/osv-scanner)",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "grype",
+   "project": "Anchore Grype",
+   "home": "Go binary (anchore/grype)",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "syft",
+   "project": "Anchore Syft",
+   "home": "Go binary (anchore/syft); the PyPI syft is PySyft (OpenMined), an unrelated project",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "nuclei",
+   "project": "ProjectDiscovery Nuclei",
+   "home": "Go binary (projectdiscovery/nuclei)",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "actionlint",
+   "project": "actionlint (rhysd/actionlint)",
+   "home": "Go binary",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "hadolint",
+   "project": "Hadolint",
+   "home": "Haskell binary (hadolint/hadolint)",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "shellcheck",
+   "project": "ShellCheck (koalaman/shellcheck)",
+   "home": "Haskell binary; the npm package is a third-party wrapper that downloads it",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "bandit",
+   "project": "PyCQA Bandit",
+   "home": "PyPI package bandit",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "pip-audit",
+   "project": "PyPA pip-audit",
+   "home": "PyPI package pip-audit",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "safety",
+   "project": "Safety (pyupio/safety)",
+   "home": "PyPI package safety",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "checkov",
+   "project": "Bridgecrew Checkov",
+   "home": "PyPI package checkov",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "detect-secrets",
+   "project": "Yelp detect-secrets",
+   "home": "PyPI package detect-secrets",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "scfw",
+   "project": "Datadog Supply-Chain Firewall",
+   "home": "PyPI package scfw",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "ruff",
+   "project": "Astral Ruff",
+   "home": "PyPI package ruff",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "black",
+   "project": "PSF Black",
+   "home": "PyPI package black",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "mypy",
+   "project": "mypy (python/mypy)",
+   "home": "PyPI package mypy",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "snyk",
+   "project": "Snyk CLI",
+   "home": "npm package snyk",
+   "notOn": [
+    "pypi"
+   ]
+  },
+  {
+   "name": "eslint",
+   "project": "ESLint",
+   "home": "npm package eslint",
+   "notOn": [
+    "pypi"
+   ]
+  },
+  {
+   "name": "npm-audit",
+   "project": "npm audit (built into the npm CLI)",
+   "home": "the npm CLI itself: run npm audit, install nothing",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "splinter",
+   "project": "Supabase splinter (Postgres lint rules)",
+   "home": "GitHub repository supabase/splinter, run through supabase db lint; the PyPI splinter is an unrelated browser-testing library",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "terraform",
+   "project": "HashiCorp Terraform",
+   "home": "Go binary from HashiCorp",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "kubectl",
+   "project": "Kubernetes kubectl",
+   "home": "Go binary from the Kubernetes project",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "docker",
+   "project": "Docker",
+   "home": "Docker CLI; the PyPI package docker is Docker's own SDK",
+   "notOn": [
+    "npm"
+   ]
+  },
+  {
+   "name": "safe-chain",
+   "project": "Aikido Safe Chain",
+   "home": "npm package @aikidosec/safe-chain",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  },
+  {
+   "name": "sonar-scanner",
+   "project": "SonarSource SonarScanner",
+   "home": "SonarSource binary; on npm the official package is sonarqube-scanner",
+   "notOn": [
+    "npm",
+    "pypi"
+   ]
+  }
+ ]
+}

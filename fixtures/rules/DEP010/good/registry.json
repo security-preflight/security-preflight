@@ -1,0 +1,14 @@
+{
+  "npm": {
+    "@babel/parser": {
+      "versions": {
+        "7.29.17": {
+          "published": "2026-05-01T00:00:00Z"
+        }
+      },
+      "created": "2019-03-01T00:00:00Z",
+      "downloads": 2000000,
+      "latest": "7.29.17"
+    }
+  }
+}

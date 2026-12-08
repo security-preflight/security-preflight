@@ -1,0 +1,9 @@
+{
+  "name": "f",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "vars": {
+    "APP_ENV": "production",
+    "STRIPE_SECRET_KEY": "{{FAKE:stripe_live}}"
+  }
+}

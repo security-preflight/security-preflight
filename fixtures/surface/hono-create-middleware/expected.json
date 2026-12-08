@@ -1,0 +1,14 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/public/menu",
+      "guard": "none_found"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/profile",
+      "guard": "found"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/bookings",
+      "guard": "none_found"
+    },
+    {
+      "method": "POST",
+      "path": "/api/bookings",
+      "guard": "none_found"
+    }
+  ]
+}

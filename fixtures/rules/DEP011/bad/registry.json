@@ -1,0 +1,14 @@
+{
+  "npm": {
+    "gitleaks": {
+      "versions": {
+        "1.0.4": {
+          "published": "2022-01-01T00:00:00Z"
+        }
+      },
+      "created": "2019-03-01T00:00:00Z",
+      "downloads": 300,
+      "latest": "1.0.4"
+    }
+  }
+}

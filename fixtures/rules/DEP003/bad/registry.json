@@ -1,0 +1,22 @@
+{
+  "npm": {
+    "lodash": {
+      "versions": {
+        "4.17.15": {
+          "published": "2019-07-19T00:00:00Z"
+        }
+      },
+      "created": "2019-03-01T00:00:00Z",
+      "downloads": 2000000
+    }
+  },
+  "osv": {
+    "npm:lodash@4.17.15": [
+      "GHSA-29mw-wpgm-hmr9",
+      "GHSA-35jh-r3h4-6jhm",
+      "GHSA-p6mc-m468-83gw",
+      "GHSA-r5fr-rjxr-66jc",
+      "GHSA-xxjr-mmjv-4gpg"
+    ]
+  }
+}
